@@ -575,6 +575,27 @@ def test_lambdify__sympy():
     _sympy_lambdify_heterogeneous_output(sp.lambdify, sp.Matrix)
 
 
+@unittest.skipUnless(have_numpy, "Numpy not installed")
+def test_lambdify_matrix_expression():
+    x = se.Symbol('x')
+    rows = [[x, x+1, x+2], [x+3, x+4, x+5]]
+    for expr in (se.DenseMatrix(rows), np.array(rows)):
+        result = se.lambdify(x, expr)(1)
+        assert isinstance(result, np.ndarray)
+        np.testing.assert_array_equal(result, [[1, 2, 3], [4, 5, 6]])
+
+
+@unittest.skipUnless(have_numpy, "Numpy not installed")
+def test_lambdify_1d_array_of_outputs():
+    x = se.Symbol('x')
+    exprs = np.empty(2, dtype=object)
+    exprs[0] = x
+    exprs[1] = se.DenseMatrix([[x+1, x+2]])
+    scalar, matrix = se.lambdify(x, exprs)(1)
+    np.testing.assert_array_equal(scalar, 1)
+    np.testing.assert_array_equal(matrix, [[2, 3]])
+
+
 def _test_Lambdify_scalar_vector_matrix(Lambdify):
     if not have_numpy:
         return

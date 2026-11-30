@@ -56,6 +56,8 @@ if have_numpy:
     from .lib.symengine_wrapper import (Lambdify, LambdifyCSE)
 
     def lambdify(args, exprs, **kwargs):
+        if len(getattr(exprs, 'shape', ())) > 1:
+            return Lambdify(args, exprs, **kwargs)
         return Lambdify(args, *exprs, **kwargs)
 else:
     def __getattr__(name):
