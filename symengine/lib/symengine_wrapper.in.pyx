@@ -4073,6 +4073,10 @@ cdef class DenseMatrixBase(MatrixBase):
     def diff(self, *args):
         return _diff(self, *args)
 
+    def evalf(self, unsigned long prec=53, real=None):
+        """Evaluate each entry using the scalar evalf precision and domain."""
+        return self.applyfunc(lambda x: x.evalf(prec, real))
+
     #TODO: implement this in C++
     def subs(self, *args):
         cdef _DictBasic D = get_dict(*args)
