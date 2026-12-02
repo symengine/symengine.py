@@ -586,6 +586,40 @@ def test_lambdify_matrix_expression():
 
 
 @unittest.skipUnless(have_numpy, "Numpy not installed")
+@unittest.skipUnless(have_sympy, "SymPy not installed")
+def test_lambdify_sympy_matrix_and_array_expressions():
+    x = sympy.Symbol('x')
+    rows = [[x, x+1], [x+2, x+3]]
+    for expr in (sympy.Matrix(rows), sympy.SparseMatrix(rows), sympy.Array(rows)):
+        result = se.lambdify(x, expr)(1)
+        assert isinstance(result, np.ndarray)
+        np.testing.assert_array_equal(result, [[1, 2], [3, 4]])
+
+
+@unittest.skipUnless(have_numpy, "Numpy not installed")
+@unittest.skipUnless(have_sympy, "SymPy not installed")
+def test_lambdify_sympy_matrix_expression():
+    x = sympy.Symbol('x')
+    expr = sympy.DiagMatrix(sympy.Matrix([x, x+1]))
+    result = se.lambdify(x, expr)(1)
+    assert isinstance(result, np.ndarray)
+    np.testing.assert_array_equal(result, [[1, 0], [0, 2]])
+
+
+@unittest.skipUnless(have_numpy, "Numpy not installed")
+def test_lambdify_output_group_does_not_read_shape():
+    class OutputGroup(list):
+        @property
+        def shape(self):
+            raise AssertionError("not an array shape")
+
+    x = se.Symbol('x')
+    result = se.lambdify(x, OutputGroup([x, x+1]))(1)
+    assert isinstance(result, list)
+    np.testing.assert_array_equal(result, [1, 2])
+
+
+@unittest.skipUnless(have_numpy, "Numpy not installed")
 def test_lambdify_1d_array_of_outputs():
     x = se.Symbol('x')
     exprs = np.empty(2, dtype=object)
