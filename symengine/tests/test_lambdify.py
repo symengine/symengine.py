@@ -586,6 +586,15 @@ def test_lambdify_matrix_expression():
 
 
 @unittest.skipUnless(have_numpy, "Numpy not installed")
+def test_lambdify_memoryview_expression():
+    x = se.Symbol('x')
+    expr = memoryview(np.array([[1, 2], [3, 4]], dtype=np.int64))
+    result = se.lambdify(x, expr)(1)
+    assert isinstance(result, np.ndarray)
+    np.testing.assert_array_equal(result, [[1, 2], [3, 4]])
+
+
+@unittest.skipUnless(have_numpy, "Numpy not installed")
 @unittest.skipUnless(have_sympy, "SymPy not installed")
 def test_lambdify_sympy_matrix_and_array_expressions():
     x = sympy.Symbol('x')

@@ -53,24 +53,11 @@ if have_mpc:
     from .lib.symengine_wrapper import ComplexMPC
 
 if have_numpy:
-    from sys import modules as _modules
-
-    from numpy import ndarray as _ndarray
-
     from .lib.symengine_wrapper import (Lambdify, LambdifyCSE)
 
     def lambdify(args, exprs, **kwargs):
-        # Recognize SymPy inputs without importing the optional dependency.
-        sympy = _modules.get('sympy')
-        matrix_types = (
-            MatrixBase,
-            getattr(sympy, 'MatrixBase', ()),
-            getattr(sympy, 'MatrixExpr', ()),
-        )
-        array_types = (_ndarray, getattr(sympy, 'NDimArray', ()))
-        if isinstance(exprs, matrix_types) or (
-            isinstance(exprs, array_types) and len(exprs.shape) > 1
-        ):
+        # Lists and tuples explicitly group separate outputs.
+        if not isinstance(exprs, (list, tuple)) and len(getattr(exprs, 'shape', ())) > 1:
             return Lambdify(args, exprs, **kwargs)
         return Lambdify(args, *exprs, **kwargs)
 else:
