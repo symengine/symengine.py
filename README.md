@@ -4,7 +4,6 @@ Python wrappers to the C++ library [SymEngine](https://github.com/symengine/syme
 a fast C++ symbolic manipulation library.
 
 [![Build Status](https://travis-ci.org/symengine/symengine.py.svg)](https://travis-ci.org/symengine/symengine.py)  
-[![Build status](https://ci.appveyor.com/api/projects/status/sl189l9ck3gd8qvk/branch/master?svg=true)](https://ci.appveyor.com/project/symengine/symengine-py/branch/master)
 
 ## Installation
 
