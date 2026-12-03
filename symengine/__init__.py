@@ -57,7 +57,13 @@ if have_numpy:
 
     def lambdify(args, exprs, **kwargs):
         # Lists and tuples explicitly group separate outputs.
-        if not isinstance(exprs, (list, tuple)) and len(getattr(exprs, 'shape', ())) > 1:
+        ndim = 0
+        if not isinstance(exprs, (list, tuple)):
+            try:
+                ndim = len(exprs.shape)
+            except (AttributeError, TypeError, ValueError, RuntimeError):
+                pass
+        if ndim > 1:
             return Lambdify(args, exprs, **kwargs)
         return Lambdify(args, *exprs, **kwargs)
 else:

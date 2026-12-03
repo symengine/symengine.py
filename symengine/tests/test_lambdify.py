@@ -1,5 +1,6 @@
 import array
 import cmath
+from collections import UserList
 from functools import reduce
 import itertools
 from operator import mul
@@ -626,6 +627,24 @@ def test_lambdify_output_group_does_not_read_shape():
     result = se.lambdify(x, OutputGroup([x, x+1]))(1)
     assert isinstance(result, list)
     np.testing.assert_array_equal(result, [1, 2])
+
+
+@unittest.skipUnless(have_numpy, "Numpy not installed")
+def test_lambdify_iterable_with_unavailable_shape():
+    class UnknownShape(UserList):
+        shape = None
+
+    class UnreadableShape(UserList):
+        @property
+        def shape(self):
+            raise RuntimeError("shape is unavailable")
+
+    x = se.Symbol('x')
+    outputs = [x, se.DenseMatrix([[x+1, x+2]])]
+    for group in (UnknownShape(outputs), UnreadableShape(outputs)):
+        scalar, matrix = se.lambdify(x, group)(1)
+        np.testing.assert_array_equal(scalar, 1)
+        np.testing.assert_array_equal(matrix, [[2, 3]])
 
 
 @unittest.skipUnless(have_numpy, "Numpy not installed")
