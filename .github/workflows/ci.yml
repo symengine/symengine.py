@@ -319,7 +319,8 @@ jobs:
         if [[ "$WITH_MPFR" == "yes" ]]; then deps="$deps mpfr=3.1.5"; fi
         if [[ "$WITH_MPC" == "yes" ]]; then deps="$deps mpc=1.0.3"; fi
         if [[ "$WITH_LLVM" == "yes" ]]; then deps="$deps llvmdev=9.0 zlib"; fi
-        conda create -p "$DEPS_PREFIX" --yes -c conda-forge $deps
+        # The old mpfr/mpc builds need vc=14, which only the defaults channel has.
+        conda create -p "$DEPS_PREFIX" --yes -c conda-forge -c defaults $deps
 
     - name: Install Python dependencies
       run: |
