@@ -324,9 +324,14 @@ jobs:
 
     - name: Install Python dependencies
       run: |
-        python -m pip install pytest cython scikit-build-core cython-cmake setuptools_scm
-        if [[ "$WITH_NUMPY" != "no" ]]; then python -m pip install numpy; fi
-        if [[ "$WITH_SYMPY" != "no" ]]; then python -m pip install sympy; fi
+        # setup-miniconda puts Miniconda's python first on PATH in login
+        # shells, so record the setup-python interpreter and use it explicitly.
+        echo "PY=$(cygpath -u "$pythonLocation")/python.exe" >> "$GITHUB_ENV"
+        PY="$(cygpath -u "$pythonLocation")/python.exe"
+        "$PY" -c "import sys, struct; print(sys.version, struct.calcsize('P') * 8, 'bit')"
+        "$PY" -m pip install pytest cython scikit-build-core cython-cmake setuptools_scm
+        if [[ "$WITH_NUMPY" != "no" ]]; then "$PY" -m pip install numpy; fi
+        if [[ "$WITH_SYMPY" != "no" ]]; then "$PY" -m pip install sympy; fi
 
     - name: Build and install SymEngine
       run: |
@@ -352,11 +357,11 @@ jobs:
         export PATH="$(cygpath -u "$SYMENGINE_PREFIX")/bin:$(cygpath -u "$DEPS_PREFIX")/Library/bin:$PATH"
         export SYMENGINE_PY_ADD_PATH_TO_SEARCH_DIRS=1
         export CMAKE_PREFIX_PATH="$SYMENGINE_PREFIX"
-        python -m pip install -e . --no-build-isolation -Ccmake.build-type=$BUILD_TYPE -vv
+        "$PY" -m pip install -e . --no-build-isolation -Ccmake.build-type=$BUILD_TYPE -vv
 
     - name: Test
       run: |
         export PATH="$(cygpath -u "$SYMENGINE_PREFIX")/bin:$(cygpath -u "$DEPS_PREFIX")/Library/bin:$PATH"
         export SYMENGINE_PY_ADD_PATH_TO_SEARCH_DIRS=1
         mkdir -p empty && cd empty
-        python ../bin/test_python.py
+        "$PY" ../bin/test_python.py
