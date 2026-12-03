@@ -56,7 +56,7 @@ install:
 - set "CONDA_DEPS=mpir=3.0.0 vc=14"
 - if [%WITH_MPFR%]==[yes] set "CONDA_DEPS=%CONDA_DEPS% mpfr=3.1.5"
 - if [%WITH_MPC%]==[yes] set "CONDA_DEPS=%CONDA_DEPS% mpc=1.0.3"
-- if [%WITH_LLVM%]==[yes] set "CONDA_DEPS=%CONDA_DEPS% llvmdev=5.0"
+- if [%WITH_LLVM%]==[yes] set "CONDA_DEPS=%CONDA_DEPS% llvmdev=9.0 zlib"
 - set "CONDA_DEPS=%CONDA_DEPS% -c conda-forge"
 - if [%BUILD_TYPE%]==[Debug] set "CONDA_DEPS=%CONDA_DEPS% -c symengine/label/debug"
 - conda create -n deps --yes %CONDA_DEPS%
@@ -86,6 +86,9 @@ install:
 - if [%WITH_MPFR%]==[yes] set "CMAKE_ARGS=%CMAKE_ARGS% -DWITH_MPFR=yes"
 - if [%WITH_MPC%]==[yes] set "CMAKE_ARGS=%CMAKE_ARGS% -DWITH_MPC=yes"
 - if [%WITH_LLVM%]==[yes] set "CMAKE_ARGS=%CMAKE_ARGS% -DWITH_LLVM=yes -DMSVC_USE_MT=no"
+# LLVMExports.cmake links against a bare "z" (z.lib from conda-forge zlib). /LIBPATH in
+# CMAKE_SHARED_LINKER_FLAGS did not reach the VS link step, so give it to link.exe via LINK.
+- if [%WITH_LLVM%]==[yes] set "LINK=/LIBPATH:%CONDA_PREFIX%\Library\lib"
 
 - echo "CMAKE_ARGS=%CMAKE_ARGS%"
 - cmake %CMAKE_ARGS% -DBUILD_SHARED_LIBS=yes -DBUILD_TESTS=no -DBUILD_BENCHMARKS=no -DCMAKE_INSTALL_PREFIX=C:\symengine ..
