@@ -16,7 +16,7 @@ include(GNUInstallDirs)
 
 if (USE_SYSTEM_SYMENGINE)
   set(CMAKE_PREFIX_PATH ${SymEngine_DIR} ${CMAKE_PREFIX_PATH})
-  find_package(SymEngine 0.15.0 REQUIRED CONFIG
+  find_package(SymEngine 0.16.0 REQUIRED CONFIG
                PATH_SUFFIXES lib/cmake/symengine cmake/symengine CMake/)
   message("SymEngine_DIR : " ${SymEngine_DIR})
   message("SymEngine Version : " ${SymEngine_VERSION})
