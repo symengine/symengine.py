@@ -56,6 +56,15 @@ if have_numpy:
     from .lib.symengine_wrapper import (Lambdify, LambdifyCSE)
 
     def lambdify(args, exprs, **kwargs):
+        # Lists and tuples explicitly group separate outputs.
+        ndim = 0
+        if not isinstance(exprs, (list, tuple)):
+            try:
+                ndim = len(exprs.shape)
+            except (AttributeError, TypeError, ValueError, RuntimeError):
+                pass
+        if ndim > 1:
+            return Lambdify(args, exprs, **kwargs)
         return Lambdify(args, *exprs, **kwargs)
 else:
     def __getattr__(name):
