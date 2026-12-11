@@ -98,6 +98,10 @@ SymEngine. For additional verification specific to SymEngine, please refer to
 the [official SymEngine Python bindings repository](https://github.com/symengine/symengine.py)
 for further tests and examples.
 
+## Making a release
+
+See [RELEASE.md](RELEASE.md) for how a release is made.
+
 ## License
 
 symengine.py is MIT licensed and uses several LGPL, BSD-3, and MIT licensed
