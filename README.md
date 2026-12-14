@@ -98,6 +98,10 @@ SymEngine. For additional verification specific to SymEngine, please refer to
 the [official SymEngine Python bindings repository](https://github.com/symengine/symengine.py)
 for further tests and examples.
 
+## Making a release
+
+See [RELEASE.md](RELEASE.md) for how a release is made.
+
 ## License
 
 symengine.py is MIT licensed and uses several LGPL, BSD-3, and MIT licensed
@@ -105,12 +109,13 @@ libraries.
 
 Licenses for the dependencies of pip wheels are as follows:
 
-- pip wheels on Unix use **GMP** (LGPL-3.0-or-later),
+- pip wheels use **GMP** (LGPL-3.0-or-later),
   **MPFR** (LGPL-3.0-or-later), **MPC** (LGPL-3.0-or-later),
-  **LLVM** (Apache-2.0), **zlib** (Zlib), **libxml2** (MIT),
-  **zstd** (BSD-3-Clause), and **symengine** (MIT AND BSD-3-Clause).
-- pip wheels on Windows use **MPIR** (LGPL-3.0-or-later) instead of **GMP**
-  above and **pthreads-win32** (LGPL-3.0-or-later) additionally.
+  **FLINT** (LGPL-3.0-or-later), **LLVM** (Apache-2.0), **zlib** (Zlib),
+  **libxml2** (MIT), **zstd** (BSD-3-Clause), and
+  **symengine** (MIT AND BSD-3-Clause).
+- pip wheels on Windows additionally use **winpthreads** from mingw-w64
+  (MIT AND BSD-3-Clause).
 - **NumPy** (BSD-3-Clause) and **SymPy** (BSD-3-Clause) are optional
   dependencies.
 - Sources for these binary dependencies can be found on
