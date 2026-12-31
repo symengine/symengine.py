@@ -46,6 +46,12 @@ Python wrappers can be installed by,
 pip install . -vv
 ```
 
+By default, Python hashes of `RealDouble` values match equal Python floats.
+For a build that retains the legacy C++ hash instead, add
+`-Ccmake.define.USE_PYTHON_REALDOUBLE_HASH=OFF` to the `pip install` command.
+This opts out of Python's equal-objects/equal-hashes contract for those values.
+
+
 If you are building SymEngine for development, you should implement
 the dependencies automatically installed by pip and do,
 ```bash

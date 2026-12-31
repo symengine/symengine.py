@@ -12,6 +12,14 @@ project(${SKBUILD_PROJECT_NAME} LANGUAGES C CXX)
 option(USE_SYSTEM_SYMENGINE
        "Use an installed SymEngine instead of building it from source" ON)
 
+option(USE_PYTHON_REALDOUBLE_HASH
+       "Use Python float hashes for RealDouble" ON)
+if (USE_PYTHON_REALDOUBLE_HASH)
+  set(PYTHON_REALDOUBLE_HASH True)
+else()
+  set(PYTHON_REALDOUBLE_HASH False)
+endif()
+
 include(GNUInstallDirs)
 
 if (USE_SYSTEM_SYMENGINE)

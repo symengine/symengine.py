@@ -206,3 +206,26 @@ def test_round():
     assert (Rational(5, 2) + I * Rational(7, 2)).round() == 2 + 4 * I
     assert oo.round() == oo
     assert nan.round() == nan
+
+
+def test_real_double_hash():
+    from symengine.lib.symengine_wrapper import Basic, have_python_realdouble_hash
+
+    if not have_python_realdouble_hash:
+        number = RealDouble(2.2)
+        assert hash(number) == Basic.__hash__(number)
+        return
+
+    for value in (2.2, -2.2, 0.0, -0.0, 1.0, float("inf"), -float("inf"),
+                  float.fromhex("0x0.0000000000001p-1022"),
+                  float.fromhex("0x1.fffffffffffffp1023")):
+        number = RealDouble(value)
+        assert number == value and value == number
+        assert hash(number) == hash(value)
+        assert {number: "value"}[value] == "value"
+        assert {value: "value"}[number] == "value"
+
+    number = RealDouble(float("nan"))
+    before = hash(number)
+    assert all(hash(number) == before for _ in range(10))
+    assert {number: "value"}[number] == "value"

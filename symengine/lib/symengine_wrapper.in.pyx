@@ -31,6 +31,11 @@ try:
 except ImportError:
     have_numpy = False
 
+IF USE_PYTHON_REALDOUBLE_HASH:
+    have_python_realdouble_hash = True
+ELSE:
+    have_python_realdouble_hash = False
+
 
 class SympifyError(Exception):
     pass
@@ -2142,6 +2147,15 @@ class RealDouble(Float):
 
     def __float__(Basic self):
         return deref(symengine.rcp_static_cast_RealDouble(self.thisptr)).as_double()
+
+    IF USE_PYTHON_REALDOUBLE_HASH:
+        def __hash__(Basic self):
+            cdef double value = deref(symengine.rcp_static_cast_RealDouble(self.thisptr)).as_double()
+            # Python hashes NaN by object identity; converting on each call
+            # would hash a temporary object instead of this RealDouble.
+            if value != value:
+                return deref(self.thisptr).hash()
+            return hash(value)
 
     def __complex__(self):
         return complex(float(self))
